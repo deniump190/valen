@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta property="og:title" content="Will you be my Valentine? 💖">
+<meta property="og:description" content="Someone has a very important question for you…">
+<meta property="og:image" content="https://your-image-link.jpg">
+<meta property="og:type" content="website">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:360px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    animation:pop 0.8s ease;
+    z-index:1;
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+h1{
+    color:#e91e63;
+    font-size:26px;
+}
+
+/* Buttons */
+.buttons{
+    margin-top:25px;
+}
+
+button{
+    padding:14px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#e91e63;
+    color:white;
+}
+
+/* NO button */
+.no{
+    background:#ddd;
+    position:fixed;   /* important */
+    z-index:999;
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:0}
+    50%{opacity:1}
+    100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* Confetti */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio autoplay loop>
+    <source src="https://www.chosic.com/wp-content/uploads/2021/04/Happy-Valentine.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+        <button class="yes" onclick="yesClick()">Yes 😍</button>
+    </div>
+</div>
+
+<button class="no" id="noBtn">No 😜</button>
+
+<script>
+// Floating hearts
+for(let i=0;i<20;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+12)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+}
+
+// Initial NO button position
+const noBtn=document.getElementById("noBtn");
+moveNoAnywhere();
+
+// NO button moves anywhere on screen
+function moveNoAnywhere(){
+    const padding=20;
+
+    const maxX=window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY=window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+// Move on every attempt
+noBtn.addEventListener("mouseover", moveNoAnywhere);
+noBtn.addEventListener("click", moveNoAnywhere);
+noBtn.addEventListener("touchstart", moveNoAnywhere);
+
+// YES click → confetti + message
+function yesClick(){
+    for(let i=0;i<180;i++){
+        const conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        conf.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),3000);
+    }
+
+    noBtn.remove();
+
+    document.getElementById("card").innerHTML=`
+        <h1>YAYYY 🎉💖</h1>
+        <p style="font-size:18px">
+        Best decision ever 🥰<br>
+        I’m officially the happiest person alive 💕
+        </p>
+    `;
+}
+</script>
+
+</body>
+</html>
